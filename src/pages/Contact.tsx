@@ -16,8 +16,8 @@ function Contact() {
           <h2>{tr('お気軽にご連絡ください', 'Feel free to reach out')}</h2>
           <p className="dim">
             {tr(
-              '28卒・2028年3月修了予定．医療・自動車・製造の領域を志望しています．',
-              'Graduating in March 2028. Interested in healthcare, automotive, and manufacturing.',
+              '28卒・2028年3月修了予定．ハードウェアとソフトウェアの両方に関わる開発を志望しています．',
+              'Graduating in March 2028. Looking for development work that spans both hardware and software.',
             )}
           </p>
           <div className="btns">
