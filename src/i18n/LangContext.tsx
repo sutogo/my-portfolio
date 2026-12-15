@@ -13,18 +13,12 @@ export function useLang() {
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    try {
-      return localStorage.getItem('lang') === 'en' ? 'en' : 'ja';
-    } catch {
-      return 'ja';
-    }
-  });
+  // 英文の確認が終わるまで日本語だけで公開する．以前に英語を選んだ人にも日本語を出す
+  const [lang, setLang] = useState<Lang>('ja');
 
   // スクリーンリーダーの読み上げ言語が切替に追従するようにする
   useEffect(() => {
     document.documentElement.lang = lang;
-    try { localStorage.setItem('lang', lang); } catch { /* ストレージが使えない環境では保存しない */ }
   }, [lang]);
 
   return (

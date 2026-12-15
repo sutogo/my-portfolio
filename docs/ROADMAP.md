@@ -29,6 +29,7 @@
 
 ## 未対応
 
+- 英語版は英文の確認が終わるまで非表示（切り替えボタンを外したコミットを revert すると戻る）
 - 所属の英語表記（`Department of Information and Systems Engineering` か、大学院は `Graduate School of Engineering` か）— 論文側で確定したら timeline に揃える
 - `public/logo.svg` が 960KB（favicon 用途）
 - OGP 画像がない（SNS でシェアしたときに画像が出ない）

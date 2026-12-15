@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLang } from '../i18n/LangContext';
 
 function Navbar() {
-  const { lang, toggleLang, tr } = useLang();
+  const { tr } = useLang();
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -24,9 +24,6 @@ function Navbar() {
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
-        <button className="chip-btn mono" onClick={toggleLang} aria-label={tr('Switch to English', '日本語に切り替える')}>
-          {lang === 'ja' ? 'EN' : 'JA'}
-        </button>
         <button
           className="chip-btn menu-btn"
           onClick={() => setOpen(!open)}
