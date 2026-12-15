@@ -1,24 +1,28 @@
-import styles from './Modal.module.css';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useLang } from '../i18n/LangContext';
 
-type Props = {
-  isOpen: boolean;
-  onClose: () => void;
-  children: ReactNode;
-};
+// 表示しているあいだだけマウントする．Esc とフォーカスの閉じ込めは <dialog> に任せる
+function Modal({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const { tr } = useLang();
 
-function Modal({ isOpen, onClose, children }: Props) {
-  if (!isOpen) return null;
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.closeButton} onClick={onClose} aria-label="Close">
-          ✕
-        </button>
+    <dialog
+      ref={ref}
+      className="modal"
+      aria-label={label}
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}
+    >
+      <div className="modal-in">
+        <button className="chip-btn modal-close" onClick={() => ref.current?.close()}>{tr('閉じる', 'Close')}</button>
         {children}
       </div>
-    </div>
+    </dialog>
   );
 }
 

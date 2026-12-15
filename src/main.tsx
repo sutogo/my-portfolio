@@ -1,14 +1,6 @@
-import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
-import MorphingMaterial from './components/MorphingMaterial';
-import { extend } from '@react-three/fiber';
 
-extend({ MorphingMaterial });
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+// StrictMode は使わない．開発時の二重マウントで @react-three/fiber が WebGL を捨て，3D が真っ白になる
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />)

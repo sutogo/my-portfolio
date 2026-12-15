@@ -31,7 +31,7 @@ const fragmentShader = `
     vec3 n = normalize(vNormal);
     float diffuse = 0.35 + 0.65 * max(dot(n, normalize(vec3(0.5, 0.8, 0.6))), 0.0);
     float rim = pow(1.0 - abs(n.z), 2.5);
-    color = color * diffuse + vec3(0.0, 0.9, 1.0) * rim * 0.6;
+    color = color * diffuse + vec3(1.0, 0.54, 0.24) * rim * 0.7;
     
     // uProgressに応じてワイヤーフレームからソリッドに変化させる
     float alpha = mix(grid, 1.0, uProgress);
@@ -40,17 +40,14 @@ const fragmentShader = `
   }
 `
 
-// Reactコンポーネントとして使えるようにする
-const MorphingMaterial = shaderMaterial(
+const MorphingMaterial = extend(shaderMaterial(
   {
     uProgress: 0,
-    uColorA: new THREE.Color('#00aaff'), // ★ ワイヤーフレームの色を少し暗めの青に変更
-    uColorB: new THREE.Color('#cccccc'), // ★ ソリッドの色を少し暗めのグレーに変更
+    uColorA: new THREE.Color('#8C4A20'), // ワイヤーフレームの色
+    uColorB: new THREE.Color('#d8d0c8'), // 骨の色
   },
   vertexShader,
   fragmentShader
-)
-
-extend({ MorphingMaterial })
+))
 
 export default MorphingMaterial
