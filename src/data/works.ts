@@ -69,7 +69,6 @@ export const works: Work[] = [
     desc: { ja: '特定の屈曲角度における膝の安定した3次元的な姿勢（内外反・内外旋）を，ポテンシャルエネルギー最小化で計算するPythonアプリケーション．各角度での関節角度，靭帯（MCL・LCL・膝蓋靭帯）の張力，関節面の接触力を算出し，グラフで可視化します．', en: 'A Python application that computes the stable 3D posture of the knee (varus/valgus, internal/external rotation) at given flexion angles by potential energy minimization. It calculates joint angles, ligament tensions (MCL, LCL, patellar ligament), and articular contact forces, and plots the results.' },
     short: { ja: '膝の姿勢と靱帯の張力を計算', en: 'Computes knee posture and ligament tension' },
     github: 'https://github.com/sutogo/Knee-joint-simulation',
-    image: '/simulation_results.png',
   },
   {
     id: 'reservation',

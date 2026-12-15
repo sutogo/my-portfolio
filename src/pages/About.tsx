@@ -15,6 +15,9 @@ const ICONS = [
   <><rect x="4" y="8" width="18" height="14" rx="2" /><path d="M9 14l3 3-3 3M14 20h4M26 12h6v14h-14v-4" /></>,
 ];
 
+// 棒の期間を文字でも示す．to は翌月なので 1 か月戻す
+const period = ([y1, m1]: YM, [y2, m2]: YM) => `${y1}.${m1}–${m2 === 1 ? `${y2 - 1}.12` : `${y2}.${m2 - 1}`}`;
+
 function About() {
   const { tr } = useLang();
   const today = new Date();
@@ -48,7 +51,7 @@ function About() {
     },
     {
       name: tr('短期大学部', 'Junior college'), sub: tr('学長賞・EV チーム創設', 'President\'s Award, founded EV team'), from: [2022, 4], to: [2024, 4], color: '#D46F26',
-      note: tr(['FIT隊 幹部', 'Global Student Lounge 副リーダー'], ['Student PR team executive', 'Global Student Lounge vice leader']),
+      note: tr(['FIT隊 幹部', 'Global Student Lounge', '副リーダー'], ['Student PR team exec', 'Global Student', 'Lounge vice leader']),
     },
     { name: tr('情報工学部', 'Undergraduate'), sub: tr('TKA 計測の研究', 'Research on TKA measurement'), from: [2024, 4], to: [2026, 4], color: '#EA7B2C', events: [[2024, 12], [2026, 2]] },
     { name: tr('大学院', 'Graduate school'), sub: tr('シミュレータ開発', 'Simulator development'), from: [2026, 4], to: [2028, 4], color: '#FF8A3D', events: [[2026, 7], [2026, 12]] },
@@ -99,6 +102,7 @@ function About() {
               <div>
                 <div className="gantt-name">{r.name}</div>
                 <div className="gantt-sub">{r.sub}</div>
+                <div className="gantt-sub mono">{period(r.from, r.to)}{b > now && tr("（予定）", " (expected)")}</div>
               </div>
               <div className="track">
                 <span className="now" style={{ left: `${now}%` }} />

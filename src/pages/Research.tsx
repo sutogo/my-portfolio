@@ -24,13 +24,13 @@ function TrialSection({ improved }: { improved?: boolean }) {
     <svg viewBox="8 20 282 156" aria-hidden="true">
       <defs>
         <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="6" height="6" fill="#2B211B" /><path d="M0 0V6" stroke="#4A3A2E" strokeWidth="2" />
+          <rect width="6" height="6" fill="#2B211B" /><path d="M0 0V6" stroke="#8A6F58" strokeWidth="2" />
         </pattern>
       </defs>
       <rect x="10" y="138" width="210" height="36" fill={`url(#${id})`} />
-      <path d="M20 92 Q115 34 210 92 Z" fill="#3A3631" stroke="#5A4E42" />
+      <path d="M20 92 Q115 34 210 92 Z" fill="#6B645C" stroke="#A39E98" />
       <rect x="60" y="92" width="110" height="16" rx="2" fill="#8E8A86" stroke="#FF8A3D" strokeWidth="1.5" />
-      <path d="M20 108h190v14h-10v16h-10v-16H40v16H30v-16H20z" fill="#4A443D" />
+      <path d="M20 108h190v14h-10v16h-10v-16H40v16H30v-16H20z" fill="#857D72" />
       {improved ? (
         <><rect x="61" y="84" width="22" height="7" rx="1.5" fill="#FFD2B0" /><rect x="69" y="91" width="6" height="15" fill="#FFD2B0" /><rect x="63" y="102" width="18" height="6" fill="#FFB07A" /></>
       ) : (
@@ -40,7 +40,7 @@ function TrialSection({ improved }: { improved?: boolean }) {
           <path d="M49 132l46 18M95 132l-46 18" stroke="#F0524A" strokeWidth="2.5" />
         </>
       )}
-      <g fontSize="11" fill="#A39E98">
+      <g fontSize="13" fill="#CFCAC4">
         <text x="10" y="32">{tr('↑ 関節面（大腿骨側）', '↑ Joint side (femur)')}</text>
         <text x="226" y="76">{tr('試し部品', 'Trial')}</text>
         <text x="226" y="104" fill="#FF9A52">{tr('センサ', 'Sensor')}</text>
@@ -81,9 +81,13 @@ function Idea({ title, label, before, after }: { title: string; label: string; b
 function Research() {
   const { tr } = useLang();
 
+  const tfj = [
+    ['tfj_ap', tr('前後方向', 'Anteroposterior'), tr('↑ 後方　↓ 前方', '↑ posterior  ↓ anterior'), tr('外側が硬いと，後方へ偏る', 'A stiffer lateral side shifts the load posteriorly')],
+    ['tfj_ml', tr('内外側方向', 'Mediolateral'), tr('↑ 内側　↓ 外側', '↑ medial  ↓ lateral'), tr('外側が硬いと，外側へ偏る', 'A stiffer lateral side shifts the load laterally')],
+  ];
   const pfj = [
     ['pfj_ml', tr('内外のせん断', 'Mediolateral shear'), tr('↑ 内側　↓ 外側', '↑ medial  ↓ lateral'), tr('曲げるほど外側へ向かう', 'Turns lateral with flexion')],
-    ['pfj_pd', tr('上下のせん断', 'Proximodistal shear'), tr('↑ 近位　↓ 遠位', '↑ proximal  ↓ distal'), tr('同じ角度でも屈曲と伸展で値が違う', 'Differs between flexion and extension at the same angle')],
+    ['pfj_pd', tr('上下のせん断', 'Proximodistal shear'), tr('↑ 近位　↓ 遠位', '↑ proximal  ↓ distal'), tr('同じ角度でも屈曲と伸展で違う', 'Differs between flexion and extension')],
     ['pfj_comp', tr('圧縮', 'Compression'), tr('＋が圧縮', '+ is compression'), tr('深く曲げると負になる', 'Turns negative in deep flexion')],
   ];
 
@@ -146,24 +150,33 @@ function Research() {
             </figure>
           </div>
         </div>
-        <div>
-          <figure className="card">
-            <figcaption>{tr('屈曲中の TFJ の前後方向の荷重', 'Anteroposterior TFJ load in flexion')}<small>{tr('靱帯ばね 5 条件（ICBME 2026）', 'Five ligament spring conditions (ICBME 2026)')}</small></figcaption>
-            <div className="keys">
-              <div><span>{tr('内側が硬い', 'Stiffer medial')}</span><Key color="#6EA8FF">0.62 / 0.39</Key><Key color="#3DDBA4">0.31 / 0.21</Key></div>
-              <div><span>{tr('外側が硬い', 'Stiffer lateral')}</span><Key color="#FF8A3D" dash="dashdot">0.17 / 0.39</Key><Key color="#DE85E6" dash="dashdot">0.31 / 0.78</Key></div>
-              <div><span>{tr('基準', 'Baseline')}</span><Key color="#FFFFFF" dash="dot">0.31 / 0.39</Key><span className="dim">MCL / LCL [N/mm]</span></div>
-            </div>
-            <p className="axis-dir dim">{tr('↑ 後方　↓ 前方', '↑ posterior  ↓ anterior')}</p>
-            <img src="/research/tfj_ap.svg" width="414" height="227" alt={tr('屈曲角 0〜90 度での TFJ の前後方向の荷重．靱帯ばねの条件で曲線が上下に分かれる', 'TFJ load from 0 to 90 degrees of flexion; the curves separate by ligament spring condition')} />
-          </figure>
-          <dl className="metrics">
-            <div><dt>{tr('20 回の SD（99% の角度で）', 'SD over 20 cycles (99% of angles)')}</dt><dd>≤ 0.2 N</dd></div>
-            <div><dt>{tr('靱帯ばねの左右差（TFJ 後方）', 'Effect of spring imbalance (TFJ, posterior)')}</dt><dd>0.3–0.9 N</dd></div>
-            <div><dt>{tr('国際学会発表', 'International conference posters')}</dt><dd>{tr('2 件', '2')}</dd></div>
-          </dl>
-        </div>
+        <dl className="metrics">
+          <div><dt>{tr('20 回くり返したときのばらつき（SD，99% の角度で）', 'Spread over 20 repeated cycles (SD, at 99% of angles)')}</dt><dd>≤ 0.2 N</dd></div>
+          <div><dt>{tr('靱帯の硬さの左右差で，TFJ の荷重が後方へ偏った量', 'Posterior shift of the TFJ load caused by ligament imbalance')}</dt><dd>0.3–0.9 N</dd></div>
+          <div><dt>{tr('国際学会発表', 'International conference posters')}</dt><dd>{tr('2 件', '2')}</dd></div>
+        </dl>
       </div>
+
+      <figure className="card">
+        <div className="between">
+          <figcaption>{tr('屈曲中の TFJ にかかる2方向の力', 'Forces on the TFJ in two directions during flexion')}<small>{tr('靱帯ばね 5 条件（ICBME 2026）', 'Five ligament spring conditions (ICBME 2026)')}</small></figcaption>
+          <div className="keys">
+            <div><span>{tr('内側が硬い', 'Stiffer medial')}</span><Key color="#6EA8FF">0.62 / 0.39</Key><Key color="#3DDBA4">0.31 / 0.21</Key></div>
+            <div><span>{tr('外側が硬い', 'Stiffer lateral')}</span><Key color="#FF8A3D" dash="dashdot">0.17 / 0.39</Key><Key color="#DE85E6" dash="dashdot">0.31 / 0.78</Key></div>
+            <div><span>{tr('基準', 'Baseline')}</span><Key color="#FFFFFF" dash="dot">0.31 / 0.39</Key></div>
+            <p className="dim">{tr('数値は靱帯ばねの硬さ：内側（MCL）/ 外側（LCL）[N/mm]', 'Values: spring stiffness, medial (MCL) / lateral (LCL) [N/mm]')}</p>
+          </div>
+        </div>
+        <div className="cols2">
+          {tfj.map(([file, title, dir, point]) => (
+            <figure key={file}>
+              <figcaption>{title}<small>{dir}</small></figcaption>
+              <p className="takeaway">{point}</p>
+              <img src={`/research/${file}.svg`} width="414" height="227" loading="lazy" alt={tr(`${title}の荷重と屈曲角度のグラフ`, `${title} load against flexion angle`)} />
+            </figure>
+          ))}
+        </div>
+      </figure>
 
       <figure className="card">
         <div className="between">
@@ -171,10 +184,11 @@ function Research() {
           <div className="key-line"><Key color="#FFFFFF">{tr('屈曲', 'Flexion')}</Key><Key color="#FF8A3D" dash="dash">{tr('伸展', 'Extension')}</Key></div>
         </div>
         <div className="cols3">
-          {pfj.map(([file, title, dir, alt]) => (
+          {pfj.map(([file, title, dir, point]) => (
             <figure key={file}>
               <figcaption>{title}<small>{dir}</small></figcaption>
-              <img src={`/research/${file}.svg`} width="312" height="238" loading="lazy" alt={`${title}: ${alt}`} />
+              <p className="takeaway">{point}</p>
+              <img src={`/research/${file}.svg`} width="312" height="238" loading="lazy" alt={tr(`${title}の荷重と屈曲角度のグラフ`, `${title} load against flexion angle`)} />
             </figure>
           ))}
         </div>

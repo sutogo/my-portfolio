@@ -17,6 +17,7 @@ function Works() {
             <span className="work-title">{L(w.title)}</span>
             <span className="work-short">{L(w.short!)}</span>
             <span className="tag mono">{w.tech}</span>
+            <svg className="work-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#FF9A52" strokeWidth="1.8" aria-hidden="true"><path d="M1 1l6 6-6 6" /></svg>
           </button>
         ))}
       </div>
