@@ -132,6 +132,23 @@ function Research() {
         </p>
       </div>
 
+      <div className="rig">
+        <div className="rig-photo">
+          <img src="/research/simulator.jpg" width="1540" height="1260" loading="lazy" alt={tr('膝関節シミュレータの全体写真．膝の模型，モーター，信号調整器が一つの台に並んでいる', 'The knee simulator: knee model, motor, and signal conditioners on one base')} />
+          {marks.map(([left, top], i) => <span key={left} className="mark mono" style={{ left, top }}>{i + 1}</span>)}
+          <div className="rig-soft">
+            <img src="/research/software.jpg" width="1920" height="1032" loading="lazy" alt={tr('計測ソフトの画面．カメラ映像と，膝蓋骨と脛骨にかかる力の矢印を同時に表示している', 'Measurement software showing camera video next to force arrows for the patella and tibia')} />
+            <span className="mark mono">5</span>
+          </div>
+        </div>
+        <div>
+          <h3>{tr('装置の全体', 'The whole rig')}</h3>
+          <ol className="parts">
+            {parts.map(([n, name, text]) => <li key={n}><span className="mono accent">{n}</span><span>{name}<small>{text}</small></span></li>)}
+          </ol>
+        </div>
+      </div>
+
       <div className="r-top">
         <div className="card sensors">
           <div className="knee">
@@ -193,23 +210,6 @@ function Research() {
           ))}
         </div>
       </figure>
-
-      <div className="rig">
-        <div className="rig-photo">
-          <img src="/research/simulator.jpg" width="1540" height="1260" loading="lazy" alt={tr('膝関節シミュレータの全体写真．膝の模型，モーター，信号調整器が一つの台に並んでいる', 'The knee simulator: knee model, motor, and signal conditioners on one base')} />
-          {marks.map(([left, top], i) => <span key={left} className="mark mono" style={{ left, top }}>{i + 1}</span>)}
-          <div className="rig-soft">
-            <img src="/research/software.jpg" width="1920" height="1032" loading="lazy" alt={tr('計測ソフトの画面．カメラ映像と，膝蓋骨と脛骨にかかる力の矢印を同時に表示している', 'Measurement software showing camera video next to force arrows for the patella and tibia')} />
-            <span className="mark mono">5</span>
-          </div>
-        </div>
-        <div>
-          <h3>{tr('装置の全体', 'The whole rig')}</h3>
-          <ol className="parts">
-            {parts.map(([n, name, text]) => <li key={n}><span className="mono accent">{n}</span><span>{name}<small>{text}</small></span></li>)}
-          </ol>
-        </div>
-      </div>
 
       <div className="cols2">
         <Idea
