@@ -57,11 +57,15 @@ function About() {
     { name: tr('大学院', 'Graduate school'), sub: tr('シミュレータ開発', 'Simulator development'), from: [2026, 4], to: [2028, 4], color: '#FF8A3D', events: [[2026, 7], [2026, 12]] },
   ];
 
-  const events = [
+  // [年月, 学会名, 題目]．題目は各予稿・ポスターの表題のとおり（国際学会は英語のまま）
+  const events: [string, string, string?][] = [
     ['2024', tr('ICBME 2024（シンガポール）FIT-Tech プログラムで参加', 'ICBME 2024 (Singapore), attended as a FIT-Tech program member')],
-    ['2026', tr('優秀講演賞 — 日本機械学会九州支部 九州学生会第57回学生員卒業研究発表講演会', 'Outstanding Presentation Award — JSME Kyushu Branch, 57th Student Graduation Research Conference')],
-    ['2026.07', tr('WCB 2026（バンクーバー）ポスター発表', 'WCB 2026 (Vancouver), poster presentation')],
-    ['2026.12', tr('ICBME 2026（シンガポール）ポスター発表', 'ICBME 2026 (Singapore), poster presentation')],
+    ['2026.03', tr('日本機械学会九州支部 九州学生会第57回学生員卒業研究発表講演会（優秀講演賞）', 'JSME Kyushu Branch, 57th Student Graduation Research Conference (Outstanding Presentation Award)'),
+      tr('「PS型全人工膝関節置換術における脛骨大腿・膝蓋大腿関節荷重の同時動的計測システムの開発」', '"Development of a Simultaneous Dynamic Measurement System for Tibiofemoral and Patellofemoral Joint Loads in Posterior-Stabilized Total Knee Arthroplasty"')],
+    ['2026.07', tr('WCB 2026（バンクーバー）ポスター発表', 'WCB 2026 (Vancouver), poster presentation'),
+      '"Intraoperative Sensor-Based System for Simultaneous Dynamic Evaluation of Tibiofemoral and Patellofemoral Joint Balance in Total Knee Arthroplasty"'],
+    ['2026.12', tr('ICBME 2026（シンガポール）ポスター発表', 'ICBME 2026 (Singapore), poster presentation'),
+      '"Development of a Simulator for Simultaneous, Dynamic Measurement of Tibiofemoral and Patellofemoral Joint Loads in Posterior-Stabilized Total Knee Arthroplasty"'],
   ];
 
   return (
@@ -125,8 +129,8 @@ function About() {
         })}
       </div>
       <ul className="events">
-        {events.map(([date, text]) => (
-          <li key={date}><span className="dia" /><span className="mono dim">{date}</span><span>{text}</span></li>
+        {events.map(([date, text, title]) => (
+          <li key={date}><span className="dia" /><span className="mono dim">{date}</span><span>{text}{title && <small className="event-title">{title}</small>}</span></li>
         ))}
       </ul>
     </section>
