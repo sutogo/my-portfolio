@@ -27,6 +27,9 @@ function Works() {
           <button key={w.id} className="link" onClick={() => setSelected(w)}>{L(w.title)}</button>
         ))}
       </p>
+      <div className="btns">
+        <a className="btn small" href="https://github.com/sutogo" target="_blank" rel="noopener noreferrer">{tr('GitHub でほかのアプリも見る', 'More apps on GitHub')}</a>
+      </div>
 
       {selected && (
         <Modal label={L(selected.title)} onClose={() => setSelected(null)}>

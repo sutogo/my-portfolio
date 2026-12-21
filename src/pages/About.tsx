@@ -53,7 +53,7 @@ function About() {
       name: tr('短期大学部', 'Junior college'), sub: tr('学長賞・EV チーム創設', 'President\'s Award, founded EV team'), from: [2022, 4], to: [2024, 4], color: '#D46F26',
       note: tr(['FIT隊 幹部', 'Global Student Lounge', '副リーダー'], ['Student PR team exec', 'Global Student', 'Lounge vice leader']),
     },
-    { name: tr('情報工学部', 'Undergraduate'), sub: tr('TKA 計測の研究', 'Research on TKA measurement'), from: [2024, 4], to: [2026, 4], color: '#EA7B2C', events: [[2024, 12], [2026, 2]] },
+    { name: tr('情報工学部', 'Undergraduate'), sub: tr('TKA 計測の研究', 'Research on TKA measurement'), from: [2024, 4], to: [2026, 4], color: '#EA7B2C', events: [[2024, 12], [2026, 3]] },
     { name: tr('大学院', 'Graduate school'), sub: tr('シミュレータ開発', 'Simulator development'), from: [2026, 4], to: [2028, 4], color: '#FF8A3D', events: [[2026, 7], [2026, 12]] },
   ];
 
